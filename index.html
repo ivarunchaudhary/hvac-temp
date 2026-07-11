@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Breezio — HVAC, Heating, Cooling &amp; AC Services</title>
+<meta name="description" content="Fast, dependable heating and cooling service. Repairs, installations, tune-ups and 24/7 emergency support.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --indigo: #4B3BD4;
+    --indigo-deep: #31249B;
+    --indigo-mid: #3D2EC0;
+    --indigo-light: #6C5CE7;
+    --violet: #6D5DE8;
+    --violet-text: #6A5AE0;
+    --yellow: #EDB424;
+    --yellow-dark: #D9A312;
+    --ink: #17151F;
+    --gray-600: #6B6879;
+    --gray-100: #F5F4F8;
+    --gray-150: #EFEEF4;
+    --lavender: #EDECFB;
+    --white: #FFFFFF;
+    --radius-lg: 28px;
+    --radius-md: 20px;
+    --font: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font);
+    color: var(--ink);
+    background: var(--white);
+    line-height: 1.6;
+    font-size: 17px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 { line-height: 1.12; letter-spacing: -0.02em; font-weight: 700; }
+  a { color: inherit; }
+  img { max-width: 100%; display: block; }
+
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
+
+  section { padding: 104px 0; }
+
+  .eyebrow {
+    display: block;
+    text-align: center;
+    color: var(--violet-text);
+    font-weight: 600;
+    font-size: 16px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  .section-title {
+    text-align: center;
+    font-size: clamp(34px, 4.6vw, 56px);
+    font-weight: 700;
+    max-width: 880px;
+    margin: 0 auto;
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-family: var(--font);
+    font-weight: 600;
+    font-size: 17px;
+    padding: 16px 30px;
+    border-radius: 16px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+  }
+  .btn:focus-visible, a:focus-visible, summary:focus-visible, button:focus-visible {
+    outline: 3px solid var(--yellow);
+    outline-offset: 3px;
+  }
+  .btn-yellow { background: var(--yellow); color: var(--ink); }
+  .btn-yellow:hover { background: var(--yellow-dark); transform: translateY(-2px); }
+  .btn-ghost {
+    background: rgba(255,255,255,0.06);
+    color: var(--white);
+    border: 1.5px solid rgba(255,255,255,0.35);
+  }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.7); transform: translateY(-2px); }
+  .btn-dark-link {
+    background: var(--white);
+    color: var(--ink);
+    border: 1px solid var(--gray-150);
+  }
+
+  /* ---------- Dotted purple texture ---------- */
+  .dots-bg {
+    background-color: var(--indigo-mid);
+    background-image:
+      radial-gradient(rgba(255,255,255,0.035) 22px, transparent 23px),
+      linear-gradient(125deg, #5D4FE0 0%, #4335C8 38%, #31249B 100%);
+    background-size: 110px 110px, cover;
+  }
+
+  /* ---------- Header ---------- */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background: linear-gradient(90deg, #6C5CE7 0%, #4B3BD4 45%, #3A2CB8 100%);
+  }
+  .nav {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 20px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--white);
+    font-weight: 700;
+    font-size: 27px;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+  .logo svg { width: 34px; height: 34px; }
+  .nav-links {
+    display: flex;
+    gap: 38px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: rgba(255,255,255,0.88);
+    text-decoration: none;
+    font-size: 17px;
+    font-weight: 500;
+    transition: color 0.15s;
+  }
+  .nav-links a:hover { color: #fff; }
+  .nav-phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 17px;
+    border: 1.5px solid rgba(255,255,255,0.4);
+    border-radius: 999px;
+    padding: 13px 24px;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .nav-phone:hover { border-color: #fff; background: rgba(255,255,255,0.08); }
+  .nav-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 30px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 4px 8px;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    color: var(--white);
+    padding: 96px 0 0;
+    overflow: hidden;
+  }
+  .hero .wrap {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 48px;
+    align-items: end;
+  }
+  .hero-copy { padding-bottom: 96px; }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 999px;
+    padding: 10px 22px;
+    font-size: 16px;
+    color: rgba(255,255,255,0.92);
+    margin-bottom: 34px;
+  }
+  .hero h1 {
+    font-size: clamp(40px, 4.6vw, 62px);
+    font-weight: 700;
+    margin-bottom: 26px;
+    max-width: 580px;
+  }
+  .hero-sub {
+    color: rgba(255,255,255,0.82);
+    font-size: 19px;
+    max-width: 520px;
+    margin-bottom: 38px;
+  }
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 30px; }
+  .hero-note {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: rgba(255,255,255,0.8);
+    font-size: 16px;
+  }
+  .hero-photo {
+    position: relative;
+    border-radius: 300px 300px 0 0;
+    overflow: visible;
+  }
+  .hero-photo .arch {
+    border-radius: 300px 300px 0 0;
+    overflow: hidden;
+    background: linear-gradient(180deg, #8577EC, #5C4DD8);
+  }
+  .hero-photo img {
+    width: 100%;
+    height: 620px;
+    object-fit: cover;
+  }
+  .float-card {
+    position: absolute;
+    background: var(--white);
+    color: var(--ink);
+    border-radius: 18px;
+    box-shadow: 0 20px 44px rgba(20, 12, 70, 0.28);
+    padding: 16px 22px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+    font-size: 16.5px;
+  }
+  .float-cert { left: 6%; bottom: 220px; }
+  .float-cert .badge-ic {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    background: var(--violet);
+    display: grid; place-items: center;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .float-trust {
+    left: 4%;
+    bottom: 24px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 20px 24px;
+  }
+  .avatars { display: flex; }
+  .avatars img {
+    width: 52px; height: 52px;
+    border-radius: 12px;
+    border: 3px solid #fff;
+    object-fit: cover;
+    margin-left: -10px;
+  }
+  .avatars img:first-child { margin-left: 0; }
+
+  /* ---------- About ---------- */
+  .about { padding-bottom: 60px; }
+  .about-title {
+    text-align: center;
+    font-size: clamp(30px, 3.6vw, 46px);
+    font-weight: 700;
+    max-width: 980px;
+    margin: 0 auto 72px;
+  }
+  .about-photos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    margin-bottom: 28px;
+  }
+  .about-photos img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+    background: var(--gray-100);
+  }
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px;
+  }
+  .stat-card {
+    background: var(--gray-100);
+    border-radius: var(--radius-md);
+    padding: 40px 24px 34px;
+    text-align: center;
+  }
+  .stat-card .num {
+    font-size: clamp(34px, 3.4vw, 46px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    display: block;
+    margin-bottom: 6px;
+  }
+  .stat-card .lbl { color: var(--gray-600); font-size: 16.5px; }
+
+  /* ---------- Marquee ---------- */
+  .marquee-band { padding: 26px 0 90px; overflow: hidden; }
+  .marquee {
+    display: flex;
+    gap: 22px;
+    width: max-content;
+    animation: scroll-x 30s linear infinite;
+  }
+  .marquee-band:hover .marquee { animation-play-state: paused; }
+  @keyframes scroll-x {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .pill-feature {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--gray-100);
+    border-radius: 16px;
+    padding: 20px 34px;
+    font-weight: 600;
+    font-size: 19px;
+    white-space: nowrap;
+    color: var(--ink);
+  }
+  .pill-feature svg { color: var(--violet); flex-shrink: 0; }
+
+  /* ---------- Services ---------- */
+  .services { padding-top: 0; }
+  .services-head { margin-bottom: 64px; }
+  .services-head .btn { display: flex; margin: 40px auto 0; width: max-content; }
+  .svc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+  .svc-card {
+    background: var(--gray-100);
+    border-radius: var(--radius-lg);
+    padding: 20px 20px 0;
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .svc-card:hover { transform: translateY(-5px); box-shadow: 0 22px 48px rgba(23, 21, 31, 0.1); }
+  .svc-card img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 18px;
+    background: #E4E2F0;
+  }
+  .svc-body { padding: 30px 16px 0; flex: 1; }
+  .svc-body h3 { font-size: 27px; margin-bottom: 12px; }
+  .svc-body p { color: var(--gray-600); font-size: 17px; margin-bottom: 22px; }
+  .svc-tags { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 28px; }
+  .svc-tags span {
+    background: var(--white);
+    border-radius: 999px;
+    padding: 9px 20px;
+    font-size: 15.5px;
+    color: var(--gray-600);
+  }
+  .svc-more {
+    align-self: center;
+    background: var(--white);
+    border-radius: 16px 16px 0 0;
+    padding: 14px 40px 16px;
+    font-weight: 600;
+    font-size: 17px;
+    color: var(--ink);
+  }
+  .svc-card:hover .svc-more { color: var(--violet-text); }
+
+  /* ---------- Video banner ---------- */
+  .video-banner {
+    position: relative;
+    padding: 0;
+    height: 560px;
+    overflow: hidden;
+  }
+  .video-banner img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+  }
+  .video-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(61, 46, 192, 0.55), rgba(49, 36, 155, 0.65));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    color: #fff;
+    text-decoration: none;
+  }
+  .play-btn {
+    width: 92px; height: 92px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.92);
+    display: grid; place-items: center;
+    color: var(--indigo);
+    transition: transform 0.18s ease;
+  }
+  .video-overlay:hover .play-btn { transform: scale(1.07); }
+  .video-overlay p { font-size: 24px; font-weight: 600; text-align: center; max-width: 340px; line-height: 1.35; }
+
+  /* ---------- Benefits (purple) ---------- */
+  .benefits { color: #fff; }
+  .benefits .eyebrow { color: #B9AFF7; }
+  .benefits .section-title { color: #fff; margin-bottom: 88px; }
+  .benefit-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 72px;
+    align-items: center;
+  }
+  .benefit-row + .benefit-row { margin-top: 110px; }
+  .benefit-row h3 {
+    font-size: clamp(30px, 3.4vw, 44px);
+    margin-bottom: 20px;
+  }
+  .benefit-row .lead {
+    color: rgba(255,255,255,0.78);
+    font-size: 18px;
+    margin-bottom: 36px;
+  }
+  .b-item { display: flex; gap: 18px; margin-bottom: 26px; }
+  .b-item svg { flex-shrink: 0; margin-top: 4px; }
+  .b-item h4 { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
+  .b-item p { color: rgba(255,255,255,0.75); font-size: 16.5px; }
+  .b-check {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 16px;
+    padding: 18px 22px;
+    font-weight: 600;
+    font-size: 18px;
+    margin-bottom: 14px;
+  }
+  .benefit-photo { position: relative; }
+  .benefit-photo .arch {
+    border-radius: 280px 280px 26px 26px;
+    overflow: hidden;
+    background: #5C4DD8;
+  }
+  .benefit-photo img {
+    width: 100%;
+    height: 560px;
+    object-fit: cover;
+  }
+  .rating-card {
+    position: absolute;
+    left: 50%;
+    bottom: -34px;
+    transform: translateX(-50%);
+    background: #fff;
+    color: var(--ink);
+    border-radius: 20px;
+    box-shadow: 0 22px 48px rgba(15, 9, 60, 0.35);
+    padding: 22px 38px;
+    text-align: center;
+  }
+  .rating-card .score { font-size: 40px; font-weight: 800; line-height: 1.1; }
+  .rating-card .cap { color: var(--gray-600); font-size: 15.5px; margin-bottom: 6px; }
+  .stars { color: var(--violet); letter-spacing: 5px; font-size: 19px; }
+
+  /* ---------- Process ---------- */
+  .process-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    margin-top: 80px;
+  }
+  .proc { text-align: center; }
+  .proc-icon {
+    width: 118px; height: 118px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background: var(--gray-100);
+    border: 2px dashed #D9D6E6;
+    display: grid;
+    place-items: center;
+    color: var(--violet);
+    position: relative;
+  }
+  .proc-icon .step-no {
+    position: absolute;
+    bottom: -16px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #fff;
+    border: 1px solid var(--gray-150);
+    box-shadow: 0 6px 14px rgba(23,21,31,0.08);
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--gray-600);
+    padding: 6px 16px;
+  }
+  .proc h3 { font-size: 25px; margin: 26px 0 10px; }
+  .proc p { color: var(--gray-600); font-size: 17px; max-width: 400px; margin: 0 auto 30px; }
+  .proc img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+    background: var(--gray-100);
+  }
+  .process-cta { display: flex; justify-content: center; margin-top: 64px; }
+
+  /* ---------- Testimonials ---------- */
+  .quotes-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin-top: 72px;
+  }
+  .quote-card {
+    background: var(--gray-100);
+    border-radius: var(--radius-lg);
+    padding: 38px 38px 32px;
+  }
+  .quote-card > p { color: var(--gray-600); font-size: 18px; }
+  .quote-stars {
+    text-align: center;
+    color: var(--violet);
+    font-size: 21px;
+    letter-spacing: 8px;
+    padding: 26px 0;
+    margin: 26px 0;
+    border-top: 1px solid #E9E7F2;
+    border-bottom: 1px solid #E9E7F2;
+  }
+  .quote-foot { display: flex; align-items: center; justify-content: space-between; }
+  .quote-foot .who .name { font-weight: 700; font-size: 19px; }
+  .quote-foot .who .role { color: var(--gray-600); font-size: 16px; }
+  .quote-foot img {
+    width: 62px; height: 62px;
+    border-radius: 16px;
+    object-fit: cover;
+    border: 3px solid #fff;
+    box-shadow: 0 8px 18px rgba(23,21,31,0.14);
+    background: #E4E2F0;
+  }
+
+  /* ---------- Service area ---------- */
+  .area {
+    background:
+      radial-gradient(circle at 50% 40%, rgba(109, 93, 232, 0.12), transparent 55%),
+      linear-gradient(180deg, #F3F2FC, #EDECFB);
+    overflow: hidden;
+  }
+  .area-map {
+    position: relative;
+    height: 620px;
+    margin-top: 30px;
+  }
+  .ring {
+    position: absolute;
+    left: 50%;
+    border: 1.6px dashed #A79DEE;
+    border-radius: 50%;
+    transform: translateX(-50%);
+  }
+  .ring-1 { width: 560px; height: 560px; top: 130px; background: rgba(124, 108, 240, 0.14); }
+  .ring-2 { width: 880px; height: 880px; top: -30px; }
+  .pin-pill {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #fff;
+    border-radius: 999px;
+    padding: 14px 26px;
+    font-weight: 600;
+    font-size: 19px;
+    box-shadow: 0 14px 30px rgba(40, 30, 120, 0.12);
+    white-space: nowrap;
+  }
+  .pin-pill svg { color: var(--violet); flex-shrink: 0; }
+  .pin-central { left: 50%; transform: translateX(-50%); top: 60px; }
+  .pin-a { left: 14%; top: 210px; }
+  .pin-b { right: 13%; top: 210px; }
+  .pin-c { left: 22%; top: 420px; }
+  .pin-d { right: 21%; top: 420px; }
+  .pin-e { left: 50%; transform: translateX(-50%); top: 520px; }
+  .area-cta {
+    position: relative;
+    z-index: 2;
+    max-width: 980px;
+    margin: -40px auto 0;
+    background: #fff;
+    border-radius: 22px;
+    box-shadow: 0 24px 54px rgba(40, 30, 120, 0.12);
+    padding: 30px 38px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  .area-cta .info-ic {
+    width: 62px; height: 62px;
+    border-radius: 50%;
+    background: var(--gray-100);
+    display: grid; place-items: center;
+    flex-shrink: 0;
+  }
+  .area-cta .txt { flex: 1; }
+  .area-cta .txt h3 { font-size: 23px; margin-bottom: 4px; }
+  .area-cta .txt p { color: var(--gray-600); font-size: 16.5px; }
+
+  /* ---------- Care plan ---------- */
+  .plan-wrap {
+    background: var(--gray-100);
+    border-radius: var(--radius-lg);
+    padding: 34px;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 34px;
+    margin-top: 72px;
+  }
+  .plan-left {
+    border: 2px dashed #D9D6E6;
+    border-radius: var(--radius-md);
+    padding: 40px;
+  }
+  .plan-left .shield {
+    width: 74px; height: 74px;
+    border-radius: 50%;
+    background: #fff;
+    display: grid; place-items: center;
+    margin-bottom: 28px;
+  }
+  .plan-left h3 { font-size: 34px; margin-bottom: 14px; }
+  .plan-left > p { color: var(--gray-600); font-size: 17.5px; max-width: 560px; margin-bottom: 34px; }
+  .plan-feats {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 28px;
+  }
+  .plan-feats li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+    font-size: 17.5px;
+  }
+  .plan-feats svg { color: var(--violet); flex-shrink: 0; }
+  .plan-right {
+    background: #fff;
+    border-radius: var(--radius-md);
+    padding: 46px 40px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .plan-price { font-size: 56px; font-weight: 800; letter-spacing: -0.03em; }
+  .plan-price span { font-size: 19px; font-weight: 500; color: var(--gray-600); }
+  .plan-billed { color: var(--gray-600); font-size: 16.5px; margin-bottom: 30px; }
+  .plan-right .btn { width: 100%; margin-bottom: 18px; }
+  .plan-cancel {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    color: var(--gray-600);
+    font-size: 15.5px;
+    margin-bottom: 30px;
+  }
+  .plan-holders { color: var(--gray-600); font-size: 15.5px; }
+  .plan-holders .avatars { justify-content: center; margin-bottom: 10px; }
+  .plan-holders .avatars img { width: 56px; height: 56px; }
+  .plan-perks {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    margin-top: 34px;
+  }
+  .perk {
+    background: var(--gray-100);
+    border-radius: var(--radius-lg);
+    padding: 38px 34px;
+  }
+  .perk .ic {
+    width: 70px; height: 70px;
+    border-radius: 50%;
+    background: #fff;
+    display: grid; place-items: center;
+    color: var(--violet);
+    margin-bottom: 60px;
+  }
+  .perk h3 { font-size: 24px; margin-bottom: 10px; }
+  .perk p { color: var(--gray-600); font-size: 16.5px; }
+
+  /* ---------- FAQ ---------- */
+  .faq-list { max-width: 1080px; margin: 70px auto 0; }
+  .faq-item {
+    background: #fff;
+    border: 1px solid var(--gray-150);
+    border-radius: 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 14px rgba(23,21,31,0.04);
+  }
+  .faq-item summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 26px 30px;
+    font-size: 21px;
+    font-weight: 600;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-chev {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: var(--lavender);
+    display: grid; place-items: center;
+    color: var(--violet);
+    flex-shrink: 0;
+    transition: transform 0.22s ease;
+  }
+  .faq-item[open] .faq-chev { transform: rotate(180deg); }
+  .faq-item .answer { padding: 0 88px 28px 30px; color: var(--gray-600); font-size: 17px; }
+
+  /* ---------- Final CTA ---------- */
+  .final-cta { padding-top: 0; }
+  .cta-panel {
+    border-radius: 30px;
+    padding: 80px 72px;
+    color: #fff;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 56px;
+    align-items: center;
+    overflow: hidden;
+  }
+  .cta-panel h2 { font-size: clamp(34px, 4vw, 56px); margin-bottom: 20px; }
+  .cta-panel .sub { color: rgba(255,255,255,0.8); font-size: 18.5px; max-width: 460px; margin-bottom: 38px; }
+  .cta-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+  .cta-collage {
+    position: relative;
+    height: 420px;
+  }
+  .cta-collage .main-arch {
+    position: absolute;
+    left: 0; bottom: 0;
+    width: 62%;
+    height: 100%;
+    border-radius: 220px 220px 26px 26px;
+    overflow: hidden;
+    border: 5px solid rgba(255,255,255,0.25);
+    background: #5C4DD8;
+  }
+  .cta-collage .main-arch img { width: 100%; height: 100%; object-fit: cover; }
+  .cta-collage .circ {
+    position: absolute;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 5px solid rgba(255,255,255,0.25);
+    background: #5C4DD8;
+  }
+  .cta-collage .circ img { width: 100%; height: 100%; object-fit: cover; }
+  .circ-1 { width: 46%; aspect-ratio: 1; right: 0; top: -4%; }
+  .circ-2 { width: 40%; aspect-ratio: 1; right: 4%; bottom: 4%; }
+
+  /* ---------- Footer ---------- */
+  footer { background: var(--gray-100); padding: 90px 0 44px; }
+  .foot-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+    flex-wrap: wrap;
+    margin-bottom: 64px;
+  }
+  .foot-brand .logo { color: var(--ink); margin-bottom: 20px; }
+  .foot-brand .logo svg { color: var(--ink); }
+  .foot-brand p { color: var(--gray-600); max-width: 320px; font-size: 17px; }
+  .foot-social .cap { color: var(--gray-600); margin-bottom: 16px; font-size: 17px; }
+  .socials { display: flex; gap: 14px; }
+  .socials a {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: #fff;
+    display: grid;
+    place-items: center;
+    color: var(--ink);
+    transition: transform 0.15s ease, color 0.15s ease;
+  }
+  .socials a:hover { transform: translateY(-3px); color: var(--violet); }
+  .foot-nav {
+    display: flex;
+    justify-content: center;
+    gap: 48px;
+    flex-wrap: wrap;
+    padding: 26px 0;
+    background: #fff;
+    border-radius: 18px;
+    margin-bottom: 60px;
+  }
+  .foot-nav a { text-decoration: none; font-size: 17.5px; font-weight: 500; color: var(--ink); }
+  .foot-nav a:hover { color: var(--violet-text); }
+  .foot-bottom {
+    border-top: 1px solid #E4E2EE;
+    padding-top: 30px;
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    color: var(--gray-600);
+    font-size: 16px;
+  }
+
+  /* ---------- Reveal ---------- */
+  .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .marquee { animation: none; flex-wrap: wrap; width: auto; justify-content: center; }
+    .btn, .svc-card { transition: none; }
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 1080px) {
+    .hero .wrap { grid-template-columns: 1fr; }
+    .hero-copy { padding-bottom: 60px; }
+    .hero-photo { max-width: 560px; margin: 0 auto; }
+    .stats-row { grid-template-columns: 1fr 1fr; }
+    .svc-grid { grid-template-columns: 1fr; }
+    .benefit-row { grid-template-columns: 1fr; gap: 60px; }
+    .benefit-row.rev .benefit-photo { order: -1; }
+    .process-grid { grid-template-columns: 1fr; max-width: 560px; margin-left: auto; margin-right: auto; }
+    .quotes-grid { grid-template-columns: 1fr; }
+    .plan-wrap { grid-template-columns: 1fr; }
+    .plan-perks { grid-template-columns: 1fr; }
+    .cta-panel { grid-template-columns: 1fr; padding: 56px 40px; }
+    .cta-collage { max-width: 480px; }
+    .ring-2 { display: none; }
+  }
+  @media (max-width: 820px) {
+    section { padding: 72px 0; }
+    .nav-links {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0; right: 0;
+      flex-direction: column;
+      gap: 0;
+      background: var(--indigo-deep);
+      padding: 10px 32px 24px;
+    }
+    .nav-links.open { display: flex; }
+    .nav-links li { padding: 12px 0; }
+    .nav-toggle { display: block; }
+    .nav-phone span { display: none; }
+    .nav-phone { padding: 12px 16px; }
+    .about-photos { grid-template-columns: 1fr; }
+    .about-photos img { height: 300px; }
+    .area-map { height: 560px; }
+    .pin-a { left: 2%; }
+    .pin-b { right: 2%; }
+    .pin-c { left: 6%; }
+    .pin-d { right: 6%; }
+    .area-cta { flex-direction: column; text-align: center; margin-left: 24px; margin-right: 24px; }
+    .plan-feats { grid-template-columns: 1fr; }
+    .foot-nav { gap: 24px; padding: 22px 18px; }
+  }
+  @media (max-width: 560px) {
+    body { font-size: 16px; }
+    .wrap { padding: 0 20px; }
+    .hero-photo img { height: 440px; }
+    .float-cert { bottom: 150px; left: 4%; }
+    .stats-row { grid-template-columns: 1fr 1fr; gap: 16px; }
+    .stat-card { padding: 26px 14px 22px; }
+    .faq-item summary { font-size: 17.5px; padding: 20px 20px; }
+    .faq-item .answer { padding: 0 20px 22px; }
+    .cta-collage { height: 320px; }
+    .quote-card { padding: 28px 24px 26px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav" aria-label="Main">
+    <a class="logo" href="#top" aria-label="Breezio home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+        <line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/>
+        <line x1="4.9" y1="4.9" x2="19.1" y2="19.1"/><line x1="19.1" y1="4.9" x2="4.9" y2="19.1"/>
+        <circle cx="12" cy="12" r="3.4" fill="currentColor" stroke="none"/>
+      </svg>
+      Breezio
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#care-plan">Care Plan</a></li>
+      <li><a href="#service-area">Service Area</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div style="display:flex; align-items:center; gap:10px;">
+      <a class="nav-phone" href="tel:+5512334567">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
+        <span>+55 1233 4567</span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">≡</button>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- ===== Hero ===== -->
+  <section class="hero dots-bg">
+    <div class="wrap">
+      <div class="hero-copy reveal in">
+        <span class="hero-badge">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+          Your Trusted Comfort Experts
+        </span>
+        <h1>Fast, dependable cooling &amp; heating pros near you</h1>
+        <p class="hero-sub">Same-day visits, honest upfront pricing, and technicians who treat your home like their own. Call or message us for a free estimate today.</p>
+        <div class="hero-actions">
+          <a class="btn btn-yellow" href="#contact">Get Free Estimate</a>
+          <a class="btn btn-ghost" href="#services">View Services</a>
+        </div>
+        <p class="hero-note">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>
+          Free Estimates &bull; Honest, Upfront Pricing
+        </p>
+      </div>
+      <div class="hero-photo reveal in">
+        <div class="arch">
+          <img src="https://loremflickr.com/720/840/hvac,technician/all?lock=11" alt="Friendly HVAC technician giving a thumbs up in a bright living room" loading="eager">
+        </div>
+        <div class="float-card float-cert">
+          <span class="badge-ic">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+          </span>
+          Fully Certified &amp; Insured
+        </div>
+        <div class="float-card float-trust">
+          <span>Trusted by 3K+ Customers</span>
+          <span class="avatars">
+            <img src="https://loremflickr.com/120/120/portrait,face/all?lock=21" alt="">
+            <img src="https://loremflickr.com/120/120/portrait,face/all?lock=22" alt="">
+            <img src="https://loremflickr.com/120/120/portrait,face/all?lock=23" alt="">
+            <img src="https://loremflickr.com/120/120/portrait,face/all?lock=24" alt="">
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== About ===== -->
+  <section class="about">
+    <div class="wrap">
+      <span class="eyebrow reveal">About Us</span>
+      <h2 class="about-title reveal">Our mission is simple: safe, efficient heating and cooling for every home, with quick turnarounds and prices that respect your budget.</h2>
+      <div class="about-photos reveal">
+        <img src="https://loremflickr.com/640/520/hvac,customer/all?lock=31" alt="Technician reviewing a job with a homeowner" loading="lazy">
+        <img src="https://loremflickr.com/640/520/air-conditioner,repair/all?lock=32" alt="Technician inspecting a wall-mounted AC unit" loading="lazy">
+        <img src="https://loremflickr.com/640/520/condenser,outdoor/all?lock=33" alt="Technician servicing an outdoor condenser unit" loading="lazy">
+      </div>
+      <div class="stats-row">
+        <div class="stat-card reveal"><span class="num">15+</span><span class="lbl">Years of Experience</span></div>
+        <div class="stat-card reveal"><span class="num">24/7</span><span class="lbl">Emergency Support</span></div>
+        <div class="stat-card reveal"><span class="num">100%</span><span class="lbl">Satisfaction Guarantee</span></div>
+        <div class="stat-card reveal"><span class="num">3,000+</span><span class="lbl">Happy Customers</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Feature marquee ===== -->
+  <div class="marquee-band" aria-hidden="true">
+    <div class="marquee">
+      <!-- set 1 -->
+      <span class="pill-feature"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/></svg>Quality Workmanship</span>
+      <span class="pill-feature"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/></svg>Fast Response</span>
+      <span class="pill-feature"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/></svg>Certified Technicians</span>
+      <span class="pill-feature"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/></svg>Emergency Service</span>
+      <span class="pill-feature"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/></svg>Affordable Pricing</span>
+      <!-- set 2 (duplicate for seamless loop) -->
+      <span class="pill-feature"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/></svg>Quality Workmanship</span>
+      <span class="pill-feature"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/></svg>Fast Response</span>
+      <span class="pill-feature"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/></svg>Certified Technicians</span>
+      <span class="pill-feature"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/></svg>Emergency Service</span>
+      <span class="pill-feature"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/></svg>Affordable Pricing</span>
+    </div>
+  </div>
+
+  <!-- ===== Services ===== -->
+  <section class="services" id="services">
+    <div class="wrap">
+      <div class="services-head">
+        <span class="eyebrow reveal">Services</span>
+        <h2 class="section-title reveal">Full-service heating &amp; cooling you can count on</h2>
+        <a class="btn btn-yellow reveal" href="#contact">View all Services</a>
+      </div>
+      <div class="svc-grid">
+        <a class="svc-card reveal" href="#contact">
+          <img src="https://loremflickr.com/760/500/heater,wall/all?lock=41" alt="Modern wall-mounted home heating unit" loading="lazy">
+          <div class="svc-body">
+            <h3>Heating Services</h3>
+            <p>Keep the house warm all winter with expert furnace repairs, replacements, and preventative check-ups.</p>
+            <div class="svc-tags"><span>Repair</span><span>Tune-Ups</span><span>Maintenance</span></div>
+          </div>
+          <span class="svc-more">Learn More</span>
+        </a>
+        <a class="svc-card reveal" href="#contact">
+          <img src="https://loremflickr.com/760/500/air-conditioner,repair/all?lock=42" alt="Technician repairing a wall-mounted air conditioner" loading="lazy">
+          <div class="svc-body">
+            <h3>Cooling Services</h3>
+            <p>From quick AC fixes to full installations and seasonal maintenance, we keep your system running at its best.</p>
+            <div class="svc-tags"><span>AC Repair</span><span>Tune-Ups</span><span>Installation</span></div>
+          </div>
+          <span class="svc-more">Learn More</span>
+        </a>
+        <a class="svc-card reveal" href="#contact">
+          <img src="https://loremflickr.com/760/500/air-vent,duct/all?lock=43" alt="Technician adjusting an indoor air vent" loading="lazy">
+          <div class="svc-body">
+            <h3>Indoor Air Quality</h3>
+            <p>Breathe easier with air purification, duct care, and advanced filtration tailored to your household.</p>
+            <div class="svc-tags"><span>Purification</span><span>Duct Care</span><span>Filtration</span></div>
+          </div>
+          <span class="svc-more">Learn More</span>
+        </a>
+        <a class="svc-card reveal" href="#contact">
+          <img src="https://loremflickr.com/760/500/hvac,condenser/all?lock=44" alt="Row of outdoor HVAC condenser units" loading="lazy">
+          <div class="svc-body">
+            <h3>HVAC Installation</h3>
+            <p>Upgrade to a complete system engineered for efficiency, quiet performance, and long-term reliability.</p>
+            <div class="svc-tags"><span>New Systems</span><span>Upgrades</span><span>Replacements</span></div>
+          </div>
+          <span class="svc-more">Learn More</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Video banner ===== -->
+  <section class="video-banner">
+    <img src="https://loremflickr.com/1600/700/hvac,team/all?lock=51" alt="" loading="lazy">
+    <a class="video-overlay" href="#contact" aria-label="Watch how we bring comfort home">
+      <span class="play-btn">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+      </span>
+      <p>See How We Bring Comfort Home</p>
+    </a>
+  </section>
+
+  <!-- ===== Benefits ===== -->
+  <section class="benefits dots-bg" id="benefits">
+    <div class="wrap">
+      <span class="eyebrow reveal">Benefits</span>
+      <h2 class="section-title reveal">Why Customers Choose Us</h2>
+
+      <div class="benefit-row">
+        <div class="reveal">
+          <h3>Comfort solutions built to go the distance</h3>
+          <p class="lead">Every job is focused on efficiency, comfort, and equipment that keeps performing season after season.</p>
+          <div class="b-item">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4.5 13.5H11L10 22l8.5-11.5H12z"/></svg>
+            <div>
+              <h4>Certified Technicians</h4>
+              <p>Skilled specialists who sweat the details on every visit.</p>
+            </div>
+          </div>
+          <div class="b-item">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+            <div>
+              <h4>Satisfaction Guaranteed</h4>
+              <p>Work backed by dependable results — or we make it right.</p>
+            </div>
+          </div>
+        </div>
+        <div class="benefit-photo reveal">
+          <div class="arch">
+            <img src="https://loremflickr.com/680/760/air-conditioner,indoor/all?lock=61" alt="Technician servicing an indoor AC unit" loading="lazy">
+          </div>
+        </div>
+      </div>
+
+      <div class="benefit-row rev">
+        <div class="benefit-photo reveal">
+          <div class="arch">
+            <img src="https://loremflickr.com/680/760/technician,tablet/all?lock=62" alt="Technician walking a customer through a repair on a tablet" loading="lazy">
+          </div>
+          <div class="rating-card">
+            <span class="score">4.9</span>
+            <span class="cap">Average Customer Rating</span>
+            <div class="stars" aria-label="Rated five stars">★★★★★</div>
+          </div>
+        </div>
+        <div class="reveal">
+          <h3>Rapid help when repairs can't wait</h3>
+          <p class="lead">Responsive scheduling and true emergency coverage get your comfort back quickly — and keep your system running smoothly the rest of the year.</p>
+          <div class="b-check">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>
+            Same-Day Repair Dispatch
+          </div>
+          <div class="b-check">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>
+            Priority Service Support
+          </div>
+          <div class="b-check">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>
+            Flexible Appointment Booking
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Process ===== -->
+  <section id="process">
+    <div class="wrap">
+      <span class="eyebrow reveal">Process</span>
+      <h2 class="section-title reveal">A Simple Path To Stress-Free Service</h2>
+      <div class="process-grid">
+        <div class="proc reveal">
+          <div class="proc-icon">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
+            <span class="step-no">01</span>
+          </div>
+          <h3>Request Service</h3>
+          <p>Reach out by phone or message to book a visit or grab a fast quote for your system.</p>
+          <img src="https://loremflickr.com/560/420/phone,call/all?lock=71" alt="Homeowner calling to book a service visit" loading="lazy">
+        </div>
+        <div class="proc reveal">
+          <div class="proc-icon">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="4" rx="1"/><path d="M9 3H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-3"/><path d="M9 12h6M9 16h6"/></svg>
+            <span class="step-no">02</span>
+          </div>
+          <h3>Inspection &amp; Diagnosis</h3>
+          <p>We check your system top to bottom, pinpoint the issue, and recommend the right fix.</p>
+          <img src="https://loremflickr.com/560/420/technician,diagnostic/all?lock=72" alt="Technician diagnosing a system on a tablet" loading="lazy">
+        </div>
+        <div class="proc reveal">
+          <div class="proc-icon">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4.8 4.8 0 0 0-6.4 6.4L3 18v3h3l5.3-5.3a4.8 4.8 0 0 0 6.4-6.4L14 13l-3-3z"/></svg>
+            <span class="step-no">03</span>
+          </div>
+          <h3>Repair &amp; Installation</h3>
+          <p>Our experts finish the job efficiently with quality parts and proven methods.</p>
+          <img src="https://loremflickr.com/560/420/air-conditioner,installation/all?lock=73" alt="Technician completing an outdoor unit installation" loading="lazy">
+        </div>
+      </div>
+      <div class="process-cta reveal">
+        <a class="btn btn-yellow" href="#contact">Book Your Service</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Testimonials ===== -->
+  <section id="testimonials" style="padding-top: 0;">
+    <div class="wrap">
+      <span class="eyebrow reveal">Testimonials</span>
+      <h2 class="section-title reveal">What Our Customers Say</h2>
+      <div class="quotes-grid">
+        <figure class="quote-card reveal">
+          <p>Quick response, professional crew, and honest pricing. Our cooling problem was solved the same afternoon and the whole visit felt effortless.</p>
+          <div class="quote-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <figcaption class="quote-foot">
+            <span class="who"><span class="name">Marcus Chen</span><br><span class="role">Homeowner</span></span>
+            <img src="https://loremflickr.com/140/140/portrait,face/all?lock=81" alt="">
+          </figcaption>
+        </figure>
+        <figure class="quote-card reveal">
+          <p>Fair prices and great results. The technician found the fault fast, explained everything clearly, and left the place spotless.</p>
+          <div class="quote-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <figcaption class="quote-foot">
+            <span class="who"><span class="name">Daniel Reyes</span><br><span class="role">Home Resident</span></span>
+            <img src="https://loremflickr.com/140/140/portrait,face/all?lock=82" alt="">
+          </figcaption>
+        </figure>
+        <figure class="quote-card reveal">
+          <p>They installed a new system for our shop and it's been flawless. Scheduling was easy and the team showed up exactly when promised.</p>
+          <div class="quote-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <figcaption class="quote-foot">
+            <span class="who"><span class="name">Priya Nair</span><br><span class="role">Small Business Owner</span></span>
+            <img src="https://loremflickr.com/140/140/portrait,face/all?lock=83" alt="">
+          </figcaption>
+        </figure>
+        <figure class="quote-card reveal">
+          <p>Signed up for the maintenance plan two years ago and haven't had a single breakdown since. The tune-ups are thorough and always on time.</p>
+          <div class="quote-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <figcaption class="quote-foot">
+            <span class="who"><span class="name">Alex Kovac</span><br><span class="role">Business Owner</span></span>
+            <img src="https://loremflickr.com/140/140/portrait,face/all?lock=84" alt="">
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Service area ===== -->
+  <section class="area" id="service-area">
+    <div class="wrap">
+      <span class="eyebrow reveal">Service Area</span>
+      <h2 class="section-title reveal">Areas We Proudly Serve</h2>
+    </div>
+    <div class="area-map" aria-label="Map of service areas around Las Vegas">
+      <div class="ring ring-2"></div>
+      <div class="ring ring-1"></div>
+      <span class="pin-pill pin-central"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Las Vegas</span>
+      <span class="pin-pill pin-a"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Summerlin</span>
+      <span class="pin-pill pin-b"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Henderson</span>
+      <span class="pin-pill pin-c"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>North Las Vegas</span>
+      <span class="pin-pill pin-d"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Centennial Hills</span>
+      <span class="pin-pill pin-e"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Green Valley</span>
+    </div>
+    <div class="area-cta reveal">
+      <span class="info-ic">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-5M12 8h.01"/></svg>
+      </span>
+      <span class="txt">
+        <h3>Not Sure If We Serve Your Area?</h3>
+        <p>Give us a call, we're here to help you.</p>
+      </span>
+      <a class="btn btn-yellow" href="tel:+5512334567">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
+        +55 1233 4567
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== Care plan ===== -->
+  <section id="care-plan">
+    <div class="wrap">
+      <span class="eyebrow reveal">Care Plan</span>
+      <h2 class="section-title reveal">One Membership, Year-Round Comfort</h2>
+
+      <div class="plan-wrap reveal">
+        <div class="plan-left">
+          <span class="shield">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+          </span>
+          <h3>Comfort Care Plan</h3>
+          <p>Dependable maintenance and priority attention that keep your heating and cooling running smoothly and efficiently all year long.</p>
+          <ul class="plan-feats">
+            <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>Seasonal HVAC Tune-Ups</li>
+            <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>Emergency Service Support</li>
+            <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>Priority Service Scheduling</li>
+            <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>Filter &amp; Airflow Checks</li>
+            <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>Full System Inspection</li>
+            <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>Extended System Lifespan</li>
+          </ul>
+        </div>
+        <div class="plan-right">
+          <div class="plan-price">$19 <span>/month</span></div>
+          <p class="plan-billed">Billed annually at $228</p>
+          <a class="btn btn-yellow" href="#contact">Join Comfort Plan</a>
+          <p class="plan-cancel">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>
+            Cancel anytime &bull; No hidden fees
+          </p>
+          <div class="plan-holders">
+            <span class="avatars">
+              <img src="https://loremflickr.com/120/120/portrait,face/all?lock=91" alt="">
+              <img src="https://loremflickr.com/120/120/portrait,face/all?lock=92" alt="">
+              <img src="https://loremflickr.com/120/120/portrait,face/all?lock=93" alt="">
+              <img src="https://loremflickr.com/120/120/portrait,face/all?lock=94" alt="">
+            </span>
+            100+ satisfied plan holders
+          </div>
+        </div>
+      </div>
+
+      <div class="plan-perks">
+        <div class="perk reveal">
+          <span class="ic">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4.5 13.5H11L10 22l8.5-11.5H12z"/></svg>
+          </span>
+          <h3>Priority Support</h3>
+          <p>Skip the queue with faster scheduling whenever your system needs quick attention.</p>
+        </div>
+        <div class="perk reveal">
+          <span class="ic">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>
+          </span>
+          <h3>Prevent Costly Repairs</h3>
+          <p>Routine visits catch small issues early — long before they become expensive breakdowns.</p>
+        </div>
+        <div class="perk reveal">
+          <span class="ic">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2c2 3 2 5 0 7M12 22c-2-3-2-5 0-7M2 12c3-2 5-2 7 0M22 12c-3 2-5 2-7 0"/></svg>
+          </span>
+          <h3>Improve System Efficiency</h3>
+          <p>A well-tuned system runs smoother and trims your monthly energy costs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section id="faq" style="padding-top: 0;">
+    <div class="wrap">
+      <span class="eyebrow reveal">Common Questions</span>
+      <h2 class="section-title reveal">Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq-item reveal">
+          <summary>Do you provide emergency HVAC services?
+            <span class="faq-chev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+          </summary>
+          <p class="answer">Yes — our emergency line is answered around the clock, every day of the year. For urgent breakdowns we aim to have a technician at your door within hours, not days.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>What types of HVAC systems do you service?
+            <span class="faq-chev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+          </summary>
+          <p class="answer">We work on all major residential and light-commercial brands — central AC, mini-splits, heat pumps, furnaces, and ductwork. Our trucks carry common parts so most repairs finish in one visit.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>How often should HVAC maintenance be scheduled?
+            <span class="faq-chev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+          </summary>
+          <p class="answer">Twice a year is ideal: a cooling tune-up in spring and a heating check in fall. Comfort Care Plan members get both included automatically, so there's nothing to remember.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>Are your technicians licensed and insured?
+            <span class="faq-chev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+          </summary>
+          <p class="answer">Every technician is fully licensed, insured, and background-checked, with ongoing training on the newest equipment and refrigerant standards.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>Do you offer free estimates for new installations?
+            <span class="faq-chev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+          </summary>
+          <p class="answer">Yes. Estimates for new systems and replacements are always free, with no obligation. You'll get a clear written price before any work begins.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>How quickly can you respond to service requests?
+            <span class="faq-chev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+          </summary>
+          <p class="answer">Most calls placed before early afternoon are handled the same day. You'll get a firm arrival window and a heads-up text when your technician is on the way.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Final CTA ===== -->
+  <section class="final-cta" id="contact">
+    <div class="wrap">
+      <div class="cta-panel dots-bg reveal">
+        <div>
+          <h2>Book your free inspection today</h2>
+          <p class="sub">Dependable heating and cooling care that keeps your home comfortable through every season.</p>
+          <div class="cta-actions">
+            <a class="btn btn-yellow" href="tel:+5512334567">Get Free Estimate</a>
+            <a class="btn btn-ghost" href="tel:+5512334567">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
+              +55 1233 4567
+            </a>
+          </div>
+        </div>
+        <div class="cta-collage" aria-hidden="true">
+          <div class="main-arch"><img src="https://loremflickr.com/500/700/hvac,technician/all?lock=101" alt="" loading="lazy"></div>
+          <div class="circ circ-1"><img src="https://loremflickr.com/400/400/air-conditioner/all?lock=102" alt="" loading="lazy"></div>
+          <div class="circ circ-2"><img src="https://loremflickr.com/400/400/hvac,repair/all?lock=103" alt="" loading="lazy"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== Footer ===== -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="logo" href="#top" aria-label="Breezio home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+            <line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/>
+            <line x1="4.9" y1="4.9" x2="19.1" y2="19.1"/><line x1="19.1" y1="4.9" x2="4.9" y2="19.1"/>
+            <circle cx="12" cy="12" r="3.4" fill="currentColor" stroke="none"/>
+          </svg>
+          Breezio
+        </a>
+        <p>Dependable heating and cooling care for lasting comfort and efficiency.</p>
+      </div>
+      <div class="foot-social">
+        <p class="cap">Follow us</p>
+        <div class="socials">
+          <a href="#" aria-label="Instagram"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="#" aria-label="X (Twitter)"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L1.2 2h6.4l4.4 5.9zm-1.1 18h1.7L7.1 3.9H5.3z"/></svg></a>
+          <a href="#" aria-label="YouTube"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M15 8h-1.5A1.5 1.5 0 0 0 12 9.5V21M9.5 13H15"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="#top">Home</a>
+      <a href="#services">Services</a>
+      <a href="#care-plan">Care Plan</a>
+      <a href="#service-area">Service Area</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="foot-bottom">
+      <span>© 2026 Breezio. All rights reserved.</span>
+      <span>Built with plain HTML &amp; CSS</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile nav toggle
+  const toggle = document.getElementById('nav-toggle');
+  const links = document.getElementById('nav-links');
+  toggle.addEventListener('click', () => {
+    const open = links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+  });
+  links.addEventListener('click', (e) => {
+    if (e.target.tagName === 'A') {
+      links.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  // Only one FAQ open at a time
+  document.querySelectorAll('.faq-item').forEach(item => {
+    item.addEventListener('toggle', () => {
+      if (item.open) {
+        document.querySelectorAll('.faq-item[open]').forEach(other => {
+          if (other !== item) other.open = false;
+        });
+      }
+    });
+  });
+
+  // Scroll reveal (skipped when reduced motion is preferred)
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const revealEls = document.querySelectorAll('.reveal:not(.in)');
+  if (reduced || !('IntersectionObserver' in window)) {
+    revealEls.forEach(el => el.classList.add('in'));
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    revealEls.forEach(el => io.observe(el));
+  }
+</script>
+
+</body>
+</html>
